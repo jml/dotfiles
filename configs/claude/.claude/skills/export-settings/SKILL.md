@@ -1,6 +1,7 @@
 ---
 name: export-settings
 description: Sorts the changes in the live ~/.claude/settings.json that the dotfiles layers don't hold into the public dotfiles base, the private overlay, or local-only, then writes the ones jml approves. Use when jml says "/export-settings", "export my settings", "save my Claude settings to dotfiles", or "my settings have drifted", or when `just claude-settings-check` reports changes.
+disable-model-invocation: true
 ---
 
 # Export settings
@@ -56,16 +57,17 @@ Wait for jml to approve or move entries. Write nothing before then.
 
 ## 3. Write the approved entries
 
-Write each file through a temporary file in the same directory, so a failed `jq` doesn't truncate it. For each entry, set `"$v"` to its `live` value as JSON and `$path` to its path:
+Write each file through a temporary file in the same directory, so a failed `jq` doesn't truncate it. For each entry, set `"$v"` to its `live` value as JSON and `$p` to its path. Don't name a variable `path`: in zsh, setting it overwrites `PATH`.
 
 ```bash
+tmp=$(mktemp "$repo/claude-settings/base.json.XXXXXX")
 # base: set a value at a path
-jq --argjson v "$v" --argjson p "$path" 'setpath($p; $v)' "$repo/claude-settings/base.json" > "$tmp" && mv "$tmp" "$repo/claude-settings/base.json"
+jq --argjson v "$v" --argjson p "$p" 'setpath($p; $v)' "$repo/claude-settings/base.json" > "$tmp" && mv "$tmp" "$repo/claude-settings/base.json"
 # base: add a permissions entry
-jq --argjson v "$v" --argjson p "$path" 'setpath($p; (getpath($p) // []) + [$v])' "$repo/claude-settings/base.json" > "$tmp" && mv "$tmp" "$repo/claude-settings/base.json"
+jq --argjson v "$v" --argjson p "$p" 'setpath($p; (getpath($p) // []) + [$v])' "$repo/claude-settings/base.json" > "$tmp" && mv "$tmp" "$repo/claude-settings/base.json"
 ```
 
-Use the same commands on `~/.claude/settings.private.json` for overlay entries, creating the file as `{}` with mode 600 when it doesn't exist. Local entries need no write. Dropped entries need no write either: the next apply restores the layered value.
+Use the same commands on `~/.claude/settings.private.json` for overlay entries, creating the file as `{}` with mode 600 when it doesn't exist, and make `$tmp` beside it. Local entries need no write. Dropped entries need no write either: the next apply restores the layered value.
 
 ## 4. Check the base for leaks
 
