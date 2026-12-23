@@ -26,6 +26,8 @@ emacs-apps:
 
 claude: && claude-settings
     stow -t {{target}} -d configs --no-folding claude
+    # The writing rules CLAUDE.md imports: the shared checkout where there is one, else this repo's copy
+    rules="$HOME/src/chainguard/technical-writing/references/always-on.md"; [ -f "$rules" ] || rules="{{justfile_directory()}}/plugins/technical-writing/references/always-on.md"; ln -sfn "$rules" "{{target}}/.claude/writing-rules.md"
 
 # ~/.claude/settings.json is a real file, not a symlink, so Claude Code's own edits stay
 # out of this public repo until the export-settings skill sorts them.
