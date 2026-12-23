@@ -248,13 +248,13 @@
     "command": "bash /Users/jml/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "claude-code-setup@claude-plugins-official": true,
-    "claude-md-management@claude-plugins-official": true,
-    "gopls-lsp@claude-plugins-official": true,
+    "claude-code-setup@claude-plugins-official": false,
+    "claude-md-management@claude-plugins-official": false,
+    "gopls-lsp@claude-plugins-official": false,
     "i-have-adhd@i-have-adhd": true,
-    "product-org-tools@product-org-tools": true,
-    "pyright-lsp@claude-plugins-official": true,
-    "rust-analyzer-lsp@claude-plugins-official": true,
+    "product-org-tools@product-org-tools": false,
+    "pyright-lsp@claude-plugins-official": false,
+    "rust-analyzer-lsp@claude-plugins-official": false,
     "superpowers@claude-plugins-official": false,
     "technical-writing@technical-writing": true
   },
