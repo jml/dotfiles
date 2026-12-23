@@ -1,6 +1,6 @@
 ---
 name: writing-code-comments
-description: Writes code comments and doc comments, and the other prose that lives in code: identifiers, error and log messages, bot messages, label descriptions, and test names. Use when adding or revising a comment or docstring, naming a function, type, or flag, writing an error message, or when a review flags a comment as unclear, verbose, or written from the diff's point of view.
+description: "Writes code comments and doc comments, and the other prose that lives in code: identifiers, error and log messages, bot messages, label descriptions, and test names. Use when adding or revising a comment or docstring, naming a function, type, or flag, writing an error message, or when a review flags a comment as unclear, verbose, or written from the diff's point of view."
 ---
 
 # Writing code comments
